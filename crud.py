@@ -22,12 +22,9 @@ def add_cat(name: str, breed: str):
 
 
 def get_cat_by_id(cat_id: int):
-    session = SessionLocal()
-
-    cat = session.query(Cat).filter(Cat.id == cat_id)
-    session.close()
-
-    if cat:
+    db = SessionLocal()
+    try:
+        cat = db.query(Cat).filter(Cat.id == cat_id).first()
         return cat
-
-    return None
+    finally:
+        db.close()
